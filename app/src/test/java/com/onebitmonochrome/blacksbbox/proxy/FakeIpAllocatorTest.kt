@@ -72,9 +72,10 @@ class FakeIpAllocatorTest {
         assertEquals("a.example.com", allocator.lookup(ipA))
         assertEquals("c.example.com", allocator.lookup(ipC))
 
-        // b 已被淘汰，重新分配会淘汰当前 LRU（c），拿到 c 的 IP。
+        // b 已被淘汰。上面的 lookup 依次刷新了 d、a、c，当前 LRU 是 d，
+        // 重新分配 b 会淘汰 d，拿到 d 的 IP（即原 b 的 IP）。
         val ipB2 = allocator.allocate("b.example.com")
-        assertEquals(ipC, ipB2)
+        assertEquals(ipD, ipB2)
         assertEquals("b.example.com", allocator.lookup(ipB2))
     }
 
